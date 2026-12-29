@@ -1,0 +1,22 @@
+# Keep runtime artifacts (node_modules/, .next/, public/, src/) unignored for --no-build!
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+.data/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.next/cache/
+.next/types/
+node_modules/.cache/
+.cache/
+.turbo/
+coverage/
+*.map
+*.d.ts
+*.tsbuildinfo
+supabase/
+README.md

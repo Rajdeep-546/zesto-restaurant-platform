@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Brand Palette — Modern Vibrant Editorial */
+  --zesto-chilli: #E83525;
+  --zesto-chilli-bright: #F23B2A;
+  --zesto-chilli-dark: #C42516;
+  --zesto-chilli-soft: #FEECE9;
+
+  --zesto-mango: #FFC928;
+  --zesto-mango-deep: #F0B400;
+  --zesto-mango-soft: #FFF4CC;
+
+  --zesto-green: #087F5B;
+  --zesto-green-dark: #066347;
+  --zesto-green-soft: #E6F4EF;
+
+  --zesto-tangerine: #F26D21;
+  --zesto-tangerine-soft: #FFF0E5;
+
+  /* Neutrals */
+  --zesto-cream: #FFF8EC;
+  --zesto-sand: #F6EDE0;
+  --zesto-sand-deep: #EDE1CC;
+  --zesto-white: #FFFFFF;
+  --zesto-charcoal: #1B1B19;
+  --zesto-ink-soft: #2E2D29;
+  --zesto-slate: #5D584F;
+  --zesto-border: #E8DEC8;
+
+  /* Typography tokens */
+  --font-bricolage: "Bricolage Grotesque";
+  --font-dm-sans: "DM Sans";
+  --font-caveat: "Caveat";
+
+  /* Semantic aliases */
+  --background: var(--zesto-cream);
+  --foreground: var(--zesto-charcoal);
+}
+
+@theme inline {
+  --color-background: var(--zesto-cream);
+  --color-foreground: var(--zesto-charcoal);
+  --color-chilli: var(--zesto-chilli);
+  --color-chilli-bright: var(--zesto-chilli-bright);
+  --color-chilli-dark: var(--zesto-chilli-dark);
+  --color-chilli-soft: var(--zesto-chilli-soft);
+  --color-mango: var(--zesto-mango);
+  --color-mango-deep: var(--zesto-mango-deep);
+  --color-mango-soft: var(--zesto-mango-soft);
+  --color-leaf: var(--zesto-green);
+  --color-leaf-dark: var(--zesto-green-dark);
+  --color-leaf-soft: var(--zesto-green-soft);
+  --color-tangerine: var(--zesto-tangerine);
+  --color-tangerine-soft: var(--zesto-tangerine-soft);
+  --color-cream: var(--zesto-cream);
+  --color-sand: var(--zesto-sand);
+  --color-sand-deep: var(--zesto-sand-deep);
+  --color-charcoal: var(--zesto-charcoal);
+  --color-ink-soft: var(--zesto-ink-soft);
+  --color-slate-warm: var(--zesto-slate);
+  --color-line: var(--zesto-border);
+
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Caveat", cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--zesto-cream);
+  color: var(--zesto-charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--zesto-cream);
+  color: var(--zesto-charcoal);
+  font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Subtle editorial paper grain overlay */
+.bg-grain {
+  background-image: radial-gradient(rgba(27, 27, 25, 0.045) 0.75px, transparent 0.75px);
+  background-size: 14px 14px;
+}
+
+.bg-grain-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 0.8px, transparent 0.8px);
+  background-size: 16px 16px;
+}
+
+/* Tactile shadows crafted for warm cream surfaces */
+.shadow-warm {
+  box-shadow: 0 10px 30px -12px rgba(27, 27, 25, 0.14), 0 2px 8px -2px rgba(27, 27, 25, 0.05);
+}
+
+.shadow-warm-lg {
+  box-shadow: 0 24px 60px -18px rgba(27, 27, 25, 0.22), 0 6px 18px -6px rgba(27, 27, 25, 0.08);
+}
+
+.shadow-tactile {
+  box-shadow: 0 4px 0 0 rgba(27, 27, 25, 0.92);
+}
+
+.shadow-tactile-sm {
+  box-shadow: 0 3px 0 0 rgba(27, 27, 25, 0.9);
+}
+
+.shadow-tactile:active,
+.shadow-tactile-sm:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 rgba(27, 27, 25, 0.92);
+}
+
+/* Hide scrollbars cleanly for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Floating organic animation for ingredients & stickers */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2.5deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-2.5deg);
+  }
+}
+
+@keyframes marqueeSlide {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 6.2s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marqueeSlide 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* Veg / Non-Veg FSSAI-style indicator */
+.fssai-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border-width: 1.5px;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-marquee,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Safe area padding for mobile bottom nav */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Editorial typography defaults */
+h1, h2, h3, .font-display {
+  font-family: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+.font-hand {
+  font-family: var(--font-caveat), "Caveat", cursive;
+}

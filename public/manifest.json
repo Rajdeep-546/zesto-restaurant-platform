@@ -1,0 +1,19 @@
+{
+  "name": "ZESTO — Good Food. Great Mood.",
+  "short_name": "ZESTO",
+  "description": "Local restaurant & fresh food delivery platform with live order tracking, smart time slots, and table reservations.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF8EC",
+  "theme_color": "#E83525",
+  "orientation": "portrait-primary",
+  "categories": ["food", "shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
